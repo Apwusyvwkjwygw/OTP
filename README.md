@@ -14,3 +14,8 @@ pkg install vim -y
 pkg install clang -y
 pkg install tree -y
 pkg install bc -y
+git clone https://github.com/Apwusyvwkjwygw/OTP
+cd OTP
+bash run.sh
+```
+# Thanks you me supporter!
