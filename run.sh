@@ -68,9 +68,21 @@ START_TS=$(date +%s)
 bar &
 BAR_PID=$!
 
+(
+  sleep 20
+  STOP_FLAG=1
+  kill "$BAR_PID" 2>/dev/null
+  wait "$BAR_PID" 2>/dev/null
+  printf '\r\033[K' >&2
+) &
+WATCHER_PID=$!
+
 cd "$SCRIPT_DIR"
 chmod +x otp.sh
 bash otp.sh
+
+kill "$WATCHER_PID" 2>/dev/null
+wait "$WATCHER_PID" 2>/dev/null
 
 STOP_FLAG=1
 kill "$BAR_PID" 2>/dev/null
