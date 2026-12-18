@@ -4,7 +4,6 @@ y='\033[33;1m'
 bold_bg='\033[41;1m'
 bold_gren='\033[1;32m'
 clear
-cd $HOME
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 install_pip_package() {
 local pkg="$1"
